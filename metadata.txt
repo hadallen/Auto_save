@@ -1,9 +1,10 @@
 [general]
 name=AutoSave
 qgisMinimumVersion=3.0
+qgisMaximumVersion=4.99
 description=Automatically saves the QGIS project and editable layers at a user-defined interval.
 about=The Auto Save plugin optimizes your QGIS workflow by periodically saving your project and editing layers. It waits until geometry editing is finalized, and you can enable or disable confirmation prompts before saving.
-version=1.0
+version=1.1
 author=João Ubaldo
 email=joao@brafor.com.br
 icon=icon.png
@@ -15,3 +16,5 @@ category=Project
 homepage=https://github.com/joaobrafor/Auto_save
 tracker=https://github.com/joaobrafor/Auto_save/issues
 repository=https://github.com/joaobrafor/Auto_save
+
+supportsQt6=True

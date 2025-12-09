@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import os
 from functools import partial
-from PyQt5.QtCore import QTimer, Qt, QSettings, QObject, QEvent, QTranslator, QLocale
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import (
+from qgis.PyQt.QtCore import QTimer, Qt, QSettings, QObject, QEvent, QTranslator, QLocale
+from qgis.PyQt.QtGui import QIcon
+from qgis.PyQt.QtWidgets import (
     QAction,
     QMessageBox,
     QDialog,
@@ -308,11 +308,11 @@ class AutoSavePlugin(QObject):
             self.iface.mainWindow(),
             self.tr("Auto Save"),
             self.tr("Do you want to save the project and editing layers?"),
-            QMessageBox.Yes | QMessageBox.No,
-            QMessageBox.Yes
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes
         )
 
-        if reply == QMessageBox.Yes:
+        if reply == QMessageBox.StandardButton.Yes:
             self.save_project_and_layers(reopen=True)
 
         self.timer.start(self.save_interval)
@@ -373,7 +373,7 @@ class AutoSavePlugin(QObject):
     def open_settings_dialog(self):
         """Opens the plugin settings dialog."""
         dialog = SettingsDialog(self.save_interval, self.ask_save, self.iface.mainWindow())
-        if dialog.exec_() == QDialog.Accepted:
+        if dialog.exec() == QDialog.DialogCode.Accepted:
             new_save_interval, new_ask_save = dialog.get_values()
             self.save_interval = new_save_interval
             self.ask_save = new_ask_save
@@ -389,15 +389,15 @@ class AutoSavePlugin(QObject):
         """
         Captures mouse click events to count added or finalized vertices.
         """
-        if event.type() == QEvent.MouseButtonPress and self.current_map_tool:
+        if event.type() == QEvent.Type.MouseButtonPress and self.current_map_tool:
             tool_name = self.get_tool_name()
             pos = event.pos()
 
             if isinstance(self.current_map_tool, (QgsMapToolCapture, QgsMapToolAdvancedDigitizing, QgsMapToolDigitizeFeature)):
-                if event.button() == Qt.LeftButton:
+                if event.button() == Qt.MouseButton.LeftButton:
                     self.vertex_count += 1
                     self.debug_print(self.tr("[AutoSavePlugin] [{tool_name}] Adding vertex #{vertex} at position: ({x}, {y})").format(tool_name=tool_name, vertex=self.vertex_count, x=pos.x(), y=pos.y()))
-                elif event.button() == Qt.RightButton:
+                elif event.button() == Qt.MouseButton.RightButton:
                     self.debug_print(self.tr("[AutoSavePlugin] [{tool_name}] Finalizing vertex addition at position: ({x}, {y})").format(tool_name=tool_name, x=pos.x(), y=pos.y()))
                     if not isinstance(self.current_map_tool, QgsMapToolDigitizeFeature):
                         self.waiting_for_geometry_check = True
